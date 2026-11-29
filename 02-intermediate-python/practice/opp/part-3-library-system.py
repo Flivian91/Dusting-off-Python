@@ -36,8 +36,8 @@ class Book:
     
     def borrow_book(self, quantity = 1):
         """Reduces the available books by quantity of books to be borrowed"""
-        if quantity < 0:
-            raise ValueError("Number of book borrowed cannot be negative")
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero")
         if self.available_copies < 0:
             raise ValueError("Not enough available copies.")
         if quantity > self.available_copies:
@@ -49,8 +49,8 @@ class Book:
         """Increase the available books by quantity of books to be borrowed"""
         if self.total_copies == self.available_copies:
             return ValueError("No borrowed copies to return.")
-        if quantity < 0:
-            raise ValueError("Number of book borrowed cannot be negative")
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero")
         if quantity > self.available_copies:
             raise ValueError("Number of books to be borrowed is more than available books in library")
         # reduce available books
@@ -72,8 +72,8 @@ class Book:
     
     def add_copies(self, quantity=1):
         """Increases both total and availble copies in the library"""
-        if quantity < 0:
-            raise ValueError("Number of book borrowed cannot be negative")
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero")
         self.available_copies += quantity
         self.total_copies += quantity
 
@@ -129,8 +129,8 @@ print(late_fees)
 # APPLICATION FUNCTIONS
 # Restock with category
 def restock_category(books, category, quantity=1):
-    if quantity < 0: 
-        raise ValueError("Negative value not accepted")
+    if quantity <= 0: 
+        raise ValueError("Quantity must be greater than zero")
     
     for book in books:
         if book.category == category:
