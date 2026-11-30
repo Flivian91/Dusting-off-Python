@@ -168,6 +168,6 @@ try:
 except ValueError as error:
     print(f"Book creation error: {error}")
     
-# BONUS Challege
+# BONUS challenge
 def generate_library_report(books):
     pass
