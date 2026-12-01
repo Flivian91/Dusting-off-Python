@@ -45,15 +45,15 @@ class Book:
         # reduce available books
         self.available_copies -= quantity
     
-    def return_book(self, quantity = 1):
-        """Increase the available books by quantity of books to be borrowed"""
-        if self.total_copies == self.available_copies:
-            return ValueError("No borrowed copies to return.")
+    def return_book(self, quantity=1):
+        """Return borrowed copies to the library."""
+
         if quantity <= 0:
             raise ValueError("Quantity must be greater than zero")
-        if quantity > self.available_copies:
-            raise ValueError("Number of books to be borrowed is more than available books in library")
-        # reduce available books
+
+        if quantity > self.get_borrowed_copies():
+            raise ValueError("Cannot return more copies than borrowed")
+
         self.available_copies += quantity
     
     def calculate_late_fee(self, days_borrowed):
@@ -96,11 +96,11 @@ books[4].borrow_book(2)
 
 # Advance data processing
 # Check available books
-available_books = list(filter(lambda book: book.total_copies, books))
+available_books = list(filter(lambda book: book.is_available(), books))
 
 # Books Names
-book_names = [book.title for book in books]
-print(f"Book Names: {book_names}")
+book_names = [book.title for book in available_books]
+# print(f"Book Names: {book_names}")
 
 # Map IDs to available copies
 available_books_lookup = {book.book_id: book.available_copies for book in books}
@@ -108,22 +108,31 @@ print(f"Availble books Formated: {available_books_lookup}")
 
 # get all categories
 categories = {book.category for book in books}
-print(f"Book Categories: {categories}")
+# print(f"Book Categories: {categories}")
 
 # Total available copies
 total_available_copies = sum(book.available_copies for book in books)
-print(f"Total available copies: {total_available_copies}")
+# print(f"Total available copies: {total_available_copies}")
 
 # Total borrowed copies
-total_borrowed_copies = sum(book.get_borrowed_copies() for book in available_books)
-print(f"Total borrowed copies: {total_borrowed_copies}")
+total_borrowed_copies = sum(book.get_borrowed_copies() for book in books)
+# print(f"Total borrowed copies: {total_borrowed_copies}")
 
 # Sort available copy in descending order
-sorted_books = list(book.title for book in sorted(available_books, key=lambda book: book.available_copies, reverse=True))
-print(f"Sorted Book Titles: {sorted_books}")
+sorted_books = list(book.title for book in sorted(books, key=lambda book: book.available_copies, reverse=True))
+# print(f"Sorted Book Titles: {sorted_books}")
 
 # apply late fees (Very difficult)
-late_fees = list(map(lambda book: book.calculate_late_fee(x), books) for x in [7, 14, 20, 30])
+days = [7, 14, 20, 30]
+late_fees = list(map(lambda day: books[0].calculate_late_fee(day), days) )
+print(late_fees)
+# Tranditional method
+
+late_fees = []
+for day in days:
+    fee = books[0].calculate_late_fee(day)
+    late_fees.append(fee)
+
 print(late_fees)
 
 # APPLICATION FUNCTIONS
@@ -142,16 +151,17 @@ def calculate_total_inventory(books):
 
 # Search book
 def search_books(books, keyword):
-    for book in books:
-        if book.title.split(keyword.lower()):
-            return book.title
+    return [
+        book for book in books if keyword.lower() in book.title.lower()
+    ]
         
 # Test Restock function
 restock_category(books, "Programming", 3)
 
 # test Search function
 results = search_books(books, "python")
-print(results)
+
+print([book.title for book in results])
 
 # Test Shared Class attributes
 # Change late fee rate 
