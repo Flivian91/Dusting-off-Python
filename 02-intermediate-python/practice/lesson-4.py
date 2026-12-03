@@ -83,6 +83,8 @@ product_records = [
     {"name": "Keyboard", "price": 3500, "stock": 10}
 ]
 products = [Product.from_dict(record) for record in product_records]
+
+print(products)
 # for product in products:
 #     print(product.display_info())
 # Static methods

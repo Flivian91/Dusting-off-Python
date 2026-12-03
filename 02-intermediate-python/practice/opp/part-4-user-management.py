@@ -88,6 +88,10 @@ class User:
     def get_total_users(cls):
         return cls.total_users
     
+    @classmethod
+    def is_valid_role(cls, role):
+        return role in cls.allowed_roles
+    
     # =============================
     # Static Methods
     # =============================
@@ -106,6 +110,81 @@ class User:
         """Check if age is inter and between 0 to 120"""
         return 0<= age <= 120 and type(age) is int
     
-    @staticmethod
-    def is_valid_role(role):
-        pass
+# ==============================
+# USER DATA
+# ==============================
+user_records = [
+    {
+        "user_id": 101,
+        "username": "alex",
+        "email": "alex@example.com",
+        "age": 25,
+        "role": "admin",
+        "is_active": True
+    },
+    {
+        "user_id": 102,
+        "username": "mary",
+        "email": "mary@example.com",
+        "age": 22,
+        "role": "editor",
+        "is_active": True
+    },
+    {
+        "user_id": 103,
+        "username": "john",
+        "email": "john@example.com",
+        "age": 30,
+        "role": "viewer",
+        "is_active": False
+    },
+    {
+        "user_id": 104,
+        "username": "sarah",
+        "email": "sarah@example.com",
+        "age": 28,
+        "role": "admin",
+        "is_active": True
+    },
+    {
+        "user_id": 105,
+        "username": "david",
+        "email": "david@example.com",
+        "age": 20
+    }
+]
+
+# ==============================
+# DATA PROCESSING
+# ==============================
+# Convert the user records to an object
+users = [User.from_dict(record) for record in user_records]
+
+# Filter Active users
+active_users = list(filter(lambda user: user.is_active, users))
+
+# Retrive active users with their names
+active_usernames = [user.username for user in active_users]
+print(f"Active Usernames: {active_usernames}")
+
+# Retrive active administrators
+admin_users = [user.username for user in users if user.role == "admin"]
+print(admin_users)
+
+# Map user IDs to usernames
+username_lookup = {user.user_id: user.username for user in users}
+print(username_lookup)
+
+# Extract unique roles
+roles = {user.role for user in users}
+print(roles)
+
+# Average user age 
+average_user_age = sum(user.age for user in users) / len(users)
+print(f"Average User Age: {average_user_age}")
+
+# Sorted username by age in descending order
+sorted_user_by_age = [user.username for user in sorted(users, key=lambda user: user.age, reverse=True)]
+print(sorted_user_by_age)
+
+# Convert all users into a dictionary
