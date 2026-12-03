@@ -1,4 +1,15 @@
 import json
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+DATA_DIR = BASE_DIR / "data"
+
+DATA_DIR.mkdir(exist_ok=True)
+
+USERS_FILE = DATA_DIR / "users.json"
+TEST_USERS_FILE = DATA_DIR / "test_users.json"
+
 class User:
     # class attributes
     platform_name = "TechHub"
@@ -144,7 +155,7 @@ class User:
 # ==============================
 #LOAD USER DATA
 # ==============================
-def load_users(filename="users.json"):
+def load_users(filename=USERS_FILE):
     """Load and reconstruct user objects"""
     try:
         with open(filename, "r", encoding="utf-8") as file:
@@ -218,7 +229,7 @@ user_data = list(
     map(lambda user: user.to_dict(), users)
 )
 
-def save_users(users, filename="users.json"):
+def save_users(users, filename=USERS_FILE):
     
     if users is None:
         raise ValueError('Cannot save after a failed load')
@@ -386,7 +397,7 @@ else:
     print("No users available for update tests")   
 
 # Test the Save function using the round-trip test
-if save_users(users, "test_users.json"):
+if save_users(users, TEST_USERS_FILE):
     print("Users saved successfully")
 
     loaded_users = load_users("test_users.json")

@@ -1,0 +1,51 @@
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Sensitive application data
+accounts.json
+passwords.json
+secrets.json
+
+# Local user data
+users.json
+test_users.json
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary practice files
+sandbox/
+scratch.py
