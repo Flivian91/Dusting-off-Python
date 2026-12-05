@@ -2,6 +2,7 @@ import math
 # ===============================
 # PRODUCT CLASS
 # ===============================
+
 class Product:
     
     # class attributes
@@ -183,6 +184,7 @@ class Product:
 # ================================
 # CUSTOMER MODEL
 # ================================
+
 class Customer:
     # class attributes
     total_customer = 0
@@ -301,6 +303,7 @@ class Customer:
             membership in cls.allowed_memberships
         )
         
+    # STATIC METHODS
     @staticmethod
     def is_valid_email(email):
         """Checks true if the email is correct."""
@@ -347,10 +350,83 @@ class Customer:
             0 <= value <= 100
         )
 
+
+# ====================================
+# ORDER MODEL
+# ===================================
+
+class Order:
+    # class attributes
+    total_orders = 0
+    allowed_statuses = ("pending", "completed", "cancelled")
     
-customer_record = {"customer_id": 1, "name": "Flivian", "email": "dflivo@gmail.com", "membership": "vip", "is_active": True}
-# c1 = Customer.from_dict(customer_record)
-try:
-    Customer(10, "Alex", "alex@gmail.com", "vip", True).update_membership_discount("vip", 12)
-except ValueError as error:
-    print(error)
+    def __init__(self, order_id, customer_id, items, discount_rate, tax_rate, status="pending"):
+        # TODO - validate parameters
+        # Instance attributes
+        self.order_id = order_id
+        self.customer_id = customer_id
+        self.items = items
+        self.discount_rate = discount_rate
+        self.tax_rate = tax_rate
+        self.status = status
+        
+        # Increment orders
+        Order.total_orders += 1
+        
+    # INSTANCE METHODS
+    def calculate_subtotal(self):
+        """Sum item prices multiplied by quantities."""
+        pass
+    
+    def calculate_discount(self):
+        """Calculate discount amount."""
+        pass
+    
+    def calculate_tax(self):
+        """Calculate tax on discount subtotal."""
+        pass
+    
+    def calculate_total(self):
+        """Calculate final payable amount."""
+        pass
+    
+    def get_total_quantity(self):
+        """Count all units in the order."""
+        pass
+    
+    def complete(self):
+        """Change pending order to complete."""
+        pass
+    
+    def cancel(self):
+        """Change pending order to cancelled."""
+        pass
+    
+    def display_info(self):
+        """Return formatted order information."""
+        pass
+    
+    def to_dict(self):
+        """Serialize order data."""
+        pass
+    
+    # CLASS METHODS
+    @classmethod
+    def from_dict(cls, data):
+        """Deserialize order data."""
+        pass
+    
+    @classmethod
+    def get_total_orders(cls):
+        """Returns the total orders."""
+        pass
+    
+    @staticmethod
+    def is_valid_item(item):
+        """Validate if items are valid."""
+        pass
+    
+    @staticmethod
+    def is_valid_discount(rate):
+        """validate if discount rate is valid."""
+        pass
