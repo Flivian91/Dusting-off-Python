@@ -360,8 +360,27 @@ class Order:
     total_orders = 0
     allowed_statuses = ("pending", "completed", "cancelled")
     
+
+    
     def __init__(self, order_id, customer_id, items, discount_rate, tax_rate, status="pending"):
-        # TODO - validate parameters
+        if not self.is_valid_order_id(order_id):
+            raise ValueError("Please enter valid order ID")
+        
+        if not self.is_valid_customer_id(customer_id):
+            raise ValueError("Please enter a valid customer ID")
+        
+        if not self.is_valid_item(items):
+            raise ValueError("Invalid Product details")
+        
+        if not self.is_valid_discount(discount_rate):
+            raise ValueError("Please enter a valid discount rate")
+        
+        if not self.is_valid_tax(tax_rate):
+            raise ValueError("Please enter a valid tax rate")
+        
+        if not self.is_valid_status(status):
+            raise ValueError("Please enter valid Order status")
+        
         # Instance attributes
         self.order_id = order_id
         self.customer_id = customer_id
@@ -376,57 +395,152 @@ class Order:
     # INSTANCE METHODS
     def calculate_subtotal(self):
         """Sum item prices multiplied by quantities."""
-        pass
+        return round(sum([item["unit_price"] * item["quantity"] for item in self.items]), 2)
     
     def calculate_discount(self):
         """Calculate discount amount."""
-        pass
+        return round(self.calculate_subtotal() * self.discount_rate/100, 2)
     
     def calculate_tax(self):
         """Calculate tax on discount subtotal."""
-        pass
+        return round((self.calculate_subtotal() - self.calculate_discount()) * self.tax_rate, 2)
     
     def calculate_total(self):
         """Calculate final payable amount."""
-        pass
+        return round(self.calculate_subtotal() - self.calculate_discount() + self.calculate_tax(), 2)
     
     def get_total_quantity(self):
         """Count all units in the order."""
-        pass
+        total_quantity = 0
+        for quantity in self.items:
+            total_quantity += quantity["quantity"]
+            
+        return total_quantity
     
     def complete(self):
         """Change pending order to complete."""
-        pass
+        if self.status == "completed" or self.status == "cancelled":
+            raise ValueError("Order already completed")
+        self.status = "completed"
     
     def cancel(self):
         """Change pending order to cancelled."""
-        pass
+        if self.status == "completed" or self.status == "cancelled":
+            raise ValueError("Order already been cancelled")
+        self.status = "cancelled"
     
     def display_info(self):
         """Return formatted order information."""
-        pass
+        return (
+            f"Order ID: {self.order_id}\n"
+            f"Customer ID: {self.customer_id}\n"            
+            f"Discount Rate: {self.discount_rate}\n"
+            f"Tax Rate: {self.tax_rate}\n"
+            f"Total amount: {self.calculate_total()}"
+        )
     
     def to_dict(self):
         """Serialize order data."""
-        pass
+        return {
+            "order_id": self.order_id,
+            "customer_id": self.customer_id,
+            "items": self.items,
+            "discount_rate": self.discount_rate,
+            "tax_rate": self.tax_rate,
+            "status": self.status
+        }
     
     # CLASS METHODS
     @classmethod
     def from_dict(cls, data):
         """Deserialize order data."""
-        pass
+        return cls(
+            data["order_id"],
+            data["customer_id"],
+            data["items"],
+            data["discount_rate"],
+            data["tax_rate"],
+            data.get("status", "pending")
+        )
     
     @classmethod
     def get_total_orders(cls):
         """Returns the total orders."""
-        pass
+        return cls.total_orders
     
+    @classmethod
+    def is_valid_status(cls, status):
+        """Validate order status"""
+        return (
+            isinstance(status, str) and
+            status in cls.allowed_statuses
+        )
+    
+    # STATIC METHODS
     @staticmethod
     def is_valid_item(item):
         """Validate if items are valid."""
-        pass
-    
+        # validate its a list
+        if not isinstance(item, list):
+            return False
+        
+        # Validate the list is not empty
+        if not item:
+            return False
+        # make sure no repetation of product id
+        product_ids = [id['product_id'] for id in item]
+        has_repeats = len(product_ids) != len(set(product_ids))
+        all_valid_id = all(id > 0 for id in product_ids)
+        
+        required_keys = {"product_id", "product_name", "unit_price", "quantity"}
+        all_valid_keys = all(required_keys <= i.keys() for i in item)
+        
+        # Make sure price is nonenegative
+        prices = [price["unit_price"] for price in item]
+        all_valid_price = all(price >= 0 for price in prices)
+        
+        quantities = [quantity["quantity"] for quantity in item]
+        all_valid_quantity = all(quantity >= 0 for quantity in quantities)
+        
+        return( 
+               not has_repeats and
+               all_valid_keys and 
+               all_valid_price and 
+               all_valid_id and 
+               all_valid_quantity 
+        )
     @staticmethod
     def is_valid_discount(rate):
         """validate if discount rate is valid."""
-        pass
+        return (
+            isinstance(rate, (int, float)) and
+            not isinstance(rate, bool) and
+            0 <= rate <= 100
+        )
+    
+    @staticmethod
+    def is_valid_tax(rate):
+        """Validate if tax rate is valid."""
+        return (
+            isinstance(rate, (int, float)) and
+            not isinstance(rate, bool) and
+            0 <= rate <= 1
+        )
+    
+    @staticmethod
+    def is_valid_order_id(value):
+        """Validate the order ID"""
+        return (
+            isinstance(value, int) and
+            not isinstance(value, bool) and
+            value > 0
+        )
+    
+    @staticmethod
+    def is_valid_customer_id(value):
+        """checks if customer ID is valid"""
+        return (
+            isinstance(value, int) and
+            not isinstance(value, bool) and
+            value > 0
+        )
