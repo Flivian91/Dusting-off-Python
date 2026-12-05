@@ -178,3 +178,179 @@ class Product:
             isinstance(category, str) and
             not any(char.isspace() for char in category.strip())
         )    
+        
+        
+# ================================
+# CUSTOMER MODEL
+# ================================
+class Customer:
+    # class attributes
+    total_customer = 0
+    allowed_memberships = ("regular", "premium", "vip")
+    membership_discounts = {"regular": 0, "premium": 5, "vip": 10}
+    def __init__(self, customer_id, name, email, membership, is_active):
+
+        if not self.is_valid_customer_id(customer_id):
+            raise ValueError("Please enter a valid customer ID")
+        
+        if not self.is_valid_name(name):
+            raise ValueError("Please enter a valid customer name")
+        
+        if not self.is_valid_email(email):
+            raise ValueError("Please enter a valid email")
+        
+        if not self.is_valid_membership(membership):
+            raise ValueError("Please enter a valid membership")
+        
+        if not self.is_valid_bool(is_active):
+            raise ValueError("Please enter a valid active status")
+        # Instance attributes
+        self.customer_id = customer_id
+        self.name = name
+        self.email = email
+        self.membership = membership
+        self.is_active = is_active
+        
+        # Increment customers
+        Customer.total_customer += 1
+        
+    # INSTANCE METHODS
+    def display_info(self):
+        """Return a formated customer details."""
+        return(
+            f"Customer ID: {self.customer_id}\n"
+            f"Customer Name: {self.name}\n"
+            f"Email: {self.email}\n"
+            f"Membership: {self.membership}\n"
+            f"Active Status: {self.is_active}\n"
+        )    
+    
+    def activate(self):
+        """Activate customer status."""
+        self.is_active = True
+        
+    def deactivate(self):
+        """Deactivate customer status."""
+        self.is_active = False
+    
+    def update_email(self, email):
+        """Update customer email."""
+        if not self.is_valid_email(email):
+            raise ValueError("Please enter a valid email")
+        
+        self.email = email
+        
+    def change_membership(self, membership):
+        """Change customer membership."""
+        if not self.is_valid_membership(membership):
+            raise ValueError("Please enter a valid membership")
+        
+        self.membership = membership
+        
+    def get_discount_rate(self):
+        """Returns customer discount rate."""
+        discount_rate = 0
+        for rate, value in self.membership_discounts.items():
+            if rate == self.membership:
+                discount_rate = value
+        return discount_rate
+    
+    def to_dict(self):
+        """Convert object data to dictionary."""
+        return {
+            "customer_id": self.customer_id,
+            "name": self.name,
+            "email": self.email,
+            "membership": self.membership,
+            "is_active": self.is_active
+        }
+    
+    # CLASS METHODS
+    @classmethod
+    def from_dict(cls, data):
+        """Create a customer form a dictionary."""
+        return cls(
+            data["customer_id"],
+            data["name"],
+            data["email"],
+            data["membership"],
+            data["is_active"]
+        )
+    
+    @classmethod
+    def get_total_customers(cls):
+        """Returns total customers."""
+        return cls.total_customer()
+    
+    @classmethod
+    def update_membership_discount(cls, membership, rate):
+        """Checks if membership and rate are valid."""
+        if not cls.is_valid_membership(membership):
+            raise ValueError("Please enter a valid membership")
+        
+        if not cls.is_valid_discount_rate(rate):
+            raise ValueError("Please enter a valid discount rate")
+        
+        cls.membership_discounts[membership] = rate
+    
+    @classmethod
+    def is_valid_membership(cls, membership):
+        """Checks if membership is valid."""
+        return (
+            isinstance(membership, str) and 
+            membership in cls.allowed_memberships
+        )
+        
+    @staticmethod
+    def is_valid_email(email):
+        """Checks true if the email is correct."""
+        if not isinstance(email, str):
+            return False
+        
+        if email.count("@") != 1:
+            return False
+        
+        local_part, domain = email.split("@")
+        
+        return (
+            bool(local_part) and
+            "." in domain and
+            not any(char.isspace() for char in email)
+            )
+    
+    @staticmethod
+    def is_valid_name(name):
+        """Checks if name is valid."""
+        return (
+            isinstance(name, str) and
+            not any(char.isspace() for char in name.strip())
+            )
+        
+    @staticmethod
+    def is_valid_customer_id(value):
+        """Checks if the customer ID is valid."""
+        return (
+            isinstance(value, int) and 
+            value > 1
+        )
+    
+    @staticmethod
+    def is_valid_bool(value):
+        """Checks if the activation status is bool."""
+        return isinstance(value, bool)
+    
+    @staticmethod
+    def is_valid_discount_rate(value):
+        """Checks if the discount rate is valid."""
+        return (
+            isinstance(value, (int, float)) and
+            0 <= value <= 100
+        )
+
+    
+customer_record = {"customer_id": 1, "name": "Flivian", "email": "dflivo@gmail.com", "membership": "vip", "is_active": True}
+# c1 = Customer.from_dict(customer_record)
+try:
+    Customer(10, "Alex", "alex@gmail.com", "vip", True).update_membership_discount("vip", 12)
+except ValueError as error:
+    print(error)
