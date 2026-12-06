@@ -84,24 +84,50 @@ available_products = list(
 product_names = [
     product.name for product in available_products
     ]
-print(product_names)
 
 # Map product IDs to objects
-# TODO - check
 product_lookup = {
-    product.product_id: product.name
+    product.product_id: product
     for product in products
 }
-print(product_lookup)
 
 # Extract unique categories
-categories = {product.category for product in products}
-print(categories)
+categories = {
+    product.category for product in products
+    }
 
 # Sord products by price descending order
-sorted_by_price = [product.name for product in sorted(available_products, key=lambda product: product.price, reverse=True)]
-print(sorted_by_price)
+sorted_by_price = [
+    product.name for product in sorted(
+        available_products, key=lambda product: product.price, reverse=True
+        )
+    ]
 
 # Convert customer to dictionaries
-customers_data = list(map(lambda customer: customer.to_dict(), customers))
-print(customers_data)
+customers_data = list(
+    map(
+        lambda customer: customer.to_dict(), customers
+        )
+    )
+
+# Map products id to stock quantities
+product_id_lookup = list(
+    zip(
+        (product.product_id for product in products),
+        (p.stock for p in products)
+        )
+    )
+
+# Total available stock
+total_available_stock = sum(
+    product.stock for product in products
+    )
+
+# Calculate totol inventory value
+total_inventory_value = round(
+    sum(
+        product.calculate_inventory_value() for product in products)
+    , 2
+    )
+
+print(f"Total Inventory Value: {Product.currency} {total_inventory_value:,.2f}")
