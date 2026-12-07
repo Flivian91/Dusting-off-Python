@@ -50,3 +50,31 @@ class Subscription:
 subscription = Subscription("Premium")
 print(subscription.get_plan())
 print(vars(subscription))
+
+# Module 3 -- Getters and setters
+# 5. Traditional getters
+# A getter is  a method responsible for retrieving an attribute`s value
+# Getter provides a public interface for accessing an internal attribute
+class Product:
+    def __init__(self, price):
+        # caller
+        self.set_price(price)
+        
+        
+    # Getter
+    def get_price(self):
+        return self.__price
+    # Setters- they modify attributes after validating new value
+    def set_price(self, price):
+        if price <= 0:
+            raise ValueError("Price must be positive")
+        # Modify the price
+        self.__price = price
+    
+product = Product(-300)
+
+print(product.get_price())
+
+product.set_price(1000)
+print(product.get_price())
+
