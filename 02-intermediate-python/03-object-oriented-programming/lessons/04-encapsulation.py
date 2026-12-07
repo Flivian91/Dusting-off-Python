@@ -105,4 +105,40 @@ print(product.price)
 product.price = 0
 print(product.price)
 
+# Module 5 -- Read-only properties
+# 5.1 Preventing ordinary external modification
+# A read-only property is created by defining a property without a setter.
+class Customer:
+    def __init__(self, customer_id, name):
+        self._customer_id = customer_id
+        self.name = name
+        
+    @property
+    def customer_id(self):
+        return self._customer_id
+
+customer = Customer("C001", "Flivina")
+print(customer.customer_id)
+
+# Computed Properties
+class Invoice:
+    def __init__(self, items):
+        self._items = [dict(item) for item in items]
+        
+    @property
+    def total(self):
+        return sum(
+            item["price"] * item["quantity"] 
+            for item in self._items
+            )
+items = [
+    {"price": 1000, "quantity": 2},
+    {"price": 500, "quantity": 3}
+]
+
+invoice = Invoice(items)
+
+print(invoice.total)
+    
+
 
