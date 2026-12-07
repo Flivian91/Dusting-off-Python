@@ -71,10 +71,38 @@ class Product:
         # Modify the price
         self.__price = price
     
-product = Product(-300)
+product = Product(300)
 
 print(product.get_price())
 
 product.set_price(1000)
 print(product.get_price())
+
+# Module 4 -- The @property decorator
+# @property decorator allows a method to be accessed like a ordinary attribute.
+class Product:
+    def __init__(self, price):
+        self.price = price
+        
+        @property
+        def price(self):
+            return self.__price
+        
+        # Property setter
+        @price.setter
+        def price(self, value):
+            if type(value) not in (int, float):
+                raise ValueError("Price must be a numeric.")
+            
+            if 0 < value < float("inf"):
+                raise ValueError("Price must be a positive and finite.")
+            
+            self.__price = value
+
+product = Product(0)
+print(product.price)
+
+product.price = 0
+print(product.price)
+
 
