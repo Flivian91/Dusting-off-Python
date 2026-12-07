@@ -1,3 +1,4 @@
+from copy import deepcopy
 # Encapsulation
 # 2. Public Attributes Access level
 class Customer:
@@ -139,6 +140,78 @@ items = [
 invoice = Invoice(items)
 
 print(invoice.total)
+
+# Module 6 -- Protecting object state
+# 6.1 - The hidden problem with mutable attributes(defensive copying)
+# Defensive copying deal with - returning a shallow copy or returning a tuple to avoid mutation or use the deepcopy
+class Team:
+    def __init__(self):
+        self._members = []
+        
+    @property
+    def members(self):
+        return deepcopy(self._members)
+
+team = Team()
+members = [
+    {"name": "Alex", "role": "Developer"}
+]
+team.members.append(members)
+print(team.members)
+
+# 6.2 - Enforcing business rules through methods
+# A failed operation should leave the application on its previous state
+class TicketSupport:
+    def __init__(self, ticket_id):
+        self._ticket_id = ticket_id
+        self._status = "open"
+    @property
+    def ticket_id(self):
+        return self._ticket_id
     
+    @property
+    def status(self):
+        return self._status
+    
+    # Instance methods
+    def start(self):
+        if self._status != "open":
+            raise ValueError("Only open tickets can be started.")
+        
+        self._status = "in_progress"
+    
+    def resolve(self):
+        if self._status != "in_progress":
+            raise ValueError("Only tickets in progress can be resolved.")
+        
+        self._status = "resolved"
+ticket = TicketSupport("T001")
+print(ticket.ticket_id)
+print(ticket.status)
 
+ticket.start()
+ticket.resolve()
+print(ticket.status)
 
+ticket.resolve()
+
+# 6.3 - Validate before modifying the state
+# A failed operation should leave the application on its previous state
+# Atomicity - state that an operation should succeed completely or fail without leaving partial changes
+class User:
+    def __init__(self, name, age):
+        self._name = name
+        self._age = age
+        
+    # Instance method
+    def update_profile(self, name, age):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Invalid name.")
+        
+        if not isinstance(age, int) or age < 0:
+            raise ValueError("Invalid age.")
+        
+        self._name = name.strip()
+        self._age = age
+        
+    
