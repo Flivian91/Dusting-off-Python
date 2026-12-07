@@ -34,3 +34,19 @@ employee = Employee("Flivian", 50000)
 print(employee._salary)
 print(employee.annual_salary())
 
+# 4. Private Attribute access level
+# A private- style attribute begins with double underscore
+"""
+-Name mangling - is a mechanism in python which transform double underscore attribute internally.
+-eg self.__plan to _Subscription__plan
+"""
+
+class Subscription:
+    def __init__(self, plan):
+        self.__plan = plan
+        
+    def get_plan(self):
+        return self.__plan
+subscription = Subscription("Premium")
+print(subscription.get_plan())
+print(vars(subscription))
