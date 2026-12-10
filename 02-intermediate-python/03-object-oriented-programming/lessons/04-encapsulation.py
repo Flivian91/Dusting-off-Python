@@ -100,11 +100,11 @@ class Product:
             
             self.__price = value
 
-product = Product(0)
-print(product.price)
+product1 = Product(-3)
+print(product1.price)
 
-product.price = 0
-print(product.price)
+product1.price = "-2"
+print(product1.price)
 
 # Module 5 -- Read-only properties
 # 5.1 Preventing ordinary external modification
@@ -193,7 +193,7 @@ ticket.start()
 ticket.resolve()
 print(ticket.status)
 
-ticket.resolve()
+# ticket.resolve()
 
 # 6.3 - Validate before modifying the state
 # A failed operation should leave the application on its previous state
@@ -213,5 +213,7 @@ class User:
         
         self._name = name.strip()
         self._age = age
-        
+
+# Module 7 - Encapsulation in real world backend development
+# 7.1 - separation of responsibilities
     

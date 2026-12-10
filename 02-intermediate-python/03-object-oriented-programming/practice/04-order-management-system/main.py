@@ -43,18 +43,21 @@ customer_records = [
         "customer_id": 201,
         "name": "Alex",
         "email": "alex@example.com",
-        "membership": "premium"
+        "membership": "premium",
+        "is_active": True
     },
     {
         "customer_id": 202,
         "name": "Mary",
         "email": "mary@example.com",
-        "membership": "vip"
+        "membership": "vip",
+        "is_active": True
     },
     {
         "customer_id": 203,
         "name": "John",
-        "email": "john@example.com"
+        "email": "john@example.com",
+        "is_active": True
     },
     {
         "customer_id": 204,
@@ -130,4 +133,4 @@ total_inventory_value = round(
     , 2
     )
 
-print(f"Total Inventory Value: {Product.currency} {total_inventory_value:,.2f}")
+# print(f"Total Inventory Value: {Product.currency} {total_inventory_value:,.2f}")

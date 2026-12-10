@@ -190,7 +190,7 @@ class Customer:
     total_customer = 0
     allowed_memberships = ("regular", "premium", "vip")
     membership_discounts = {"regular": 0, "premium": 5, "vip": 10}
-    def __init__(self, customer_id, name, email, membership, is_active):
+    def __init__(self, customer_id, name, email, membership="regular", is_active=True):
 
         if not self.is_valid_customer_id(customer_id):
             raise ValueError("Please enter a valid customer ID")
@@ -275,8 +275,8 @@ class Customer:
             data["customer_id"],
             data["name"],
             data["email"],
-            data["membership"],
-            data["is_active"]
+            data.get("membership", "regular"),
+            data.get("is_active", True)
         )
     
     @classmethod

@@ -166,7 +166,7 @@ names = ["Alex", "John", "Mary"]
 ages = [20, 25, 19]
 
 users = list(zip(names, ages))
-# print(users)
+print(users)
 
 # Exercise 8 - zip()
 product_names = ["Laptop", "Mouse", "Keyboard", "Monitor"]
