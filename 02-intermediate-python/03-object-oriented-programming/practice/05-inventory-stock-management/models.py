@@ -1,3 +1,5 @@
+
+# Learning Encapsulation in python
 from copy import deepcopy
 class InventoryItem:
     
