@@ -103,7 +103,7 @@ class ExpenseRequest:
             raise ValueError(f"Cannot submit from {self.status}.")
         
         self.__status = "approved"
-        self.is_finalized 
+        self.is_finalized  
         
     def reject(self, reviewer_id, reason):
         if not isinstance(reviewer_id, str):
@@ -129,7 +129,13 @@ class ExpenseRequest:
         self.is_finalized
         
         
-        # Serialize data
-
+    # Serialize data
+    def to_dict(self):
+        return {
+            "request_id": self.request_id,
+            "employee_id": self.employee_id,
+            "description": self.description,
+            "amount": self.amount,
+        }
 
 expense = ExpenseRequest("R02", "E02", "my best request", 200)
