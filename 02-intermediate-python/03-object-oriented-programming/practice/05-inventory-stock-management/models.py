@@ -112,16 +112,3 @@ class InventoryItem:
         
         if value <= 0:
             raise ValueError("Quantity must be greater than zero.")
-            
-    
-item = InventoryItem("I001", "Keyboard", 2500, 10)
-
-item.restock(5)
-item.sell(3)
-
-print(item.stock)
-print(item.inventory_value)
-print(item.movement_history)
-
-print(isinstance(True, int))
-print(type(True) is int)
