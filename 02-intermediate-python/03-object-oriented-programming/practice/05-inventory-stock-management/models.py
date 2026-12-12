@@ -5,7 +5,7 @@ class InventoryItem:
     
     def __init__(self, item_id, name, price, stock=0):
         if not isinstance(item_id, str):
-            raise TypeError("Invalid Item ID.")
+            raise TypeError("Item Id must be a string.")
         
         if not item_id.strip():
             raise ValueError("Item ID cannot be empty.")
@@ -16,11 +16,12 @@ class InventoryItem:
         if stock < 0:
            raise ValueError("Stock cannot be negative.") 
         
-        self._item_id = item_id
+        self._item_id = item_id.strip()
         self.name = name
         self.price = price
         self._stock = stock
         self.__movement_history = []
+        
     @property
     def item_id(self):
         return self._item_id
@@ -36,7 +37,7 @@ class InventoryItem:
     @name.setter
     def name(self, value):
         if not isinstance(value, str):
-            raise TypeError("Name must be a string")
+            raise TypeError("Name must be a string.")
         
         if not value.strip():
             raise ValueError("Name cannot be empty.")
@@ -67,8 +68,15 @@ class InventoryItem:
     def movement_history(self):
         return deepcopy(self.__movement_history)
     
-    # Instance method
-    # Increase stock
+    @staticmethod
+    def _validate_quantity(value):
+        if type(value) is not int:
+            raise TypeError("Quamtity must ne an integer.")
+        
+        if value <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+        
+    
     def restock(self, quantity):
         self._validate_quantity(quantity)
         
@@ -78,8 +86,7 @@ class InventoryItem:
             "type": "restock",
             "quantity": quantity
         })
-    
-    # Decrease stock
+        
     def sell(self, quantity):
         self._validate_quantity(quantity)
         
@@ -103,12 +110,3 @@ class InventoryItem:
             "movement_history": self.movement_history
         }
             
-    # Static method
-    @staticmethod
-    # Use the underscore since is an internal implementation
-    def _validate_quantity(value):
-        if type(value) is not int:
-            raise TypeError("Quamtity must ne an integer.")
-        
-        if value <= 0:
-            raise ValueError("Quantity must be greater than zero.")
