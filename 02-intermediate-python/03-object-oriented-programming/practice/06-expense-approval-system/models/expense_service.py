@@ -5,6 +5,9 @@ class ExpenseRequest:
     def __init__(self, request_id, employee_id, description, amount):
         
         self.__status = "draft"
+        self._reviewer_id = None
+        self._rejection_reason = None
+        
         if not isinstance(request_id, str):
             raise TypeError("Request ID must be a string.")
         
@@ -33,6 +36,18 @@ class ExpenseRequest:
     @property
     def status(self):
         return self.__status
+    
+    @property
+    def reviewer_id(self):
+        return self._reviewer_id
+
+    @property
+    def is_finalized(self):
+        return True
+    
+    @property
+    def rejection_reason(self):
+        return self._rejection_reason
         
     @property
     def description(self):
@@ -67,7 +82,54 @@ class ExpenseRequest:
             raise ValueError("You can only edit amount on draft mode.")
         
         self._amount = value
+        
+    # INSTANCE METHODS
+    def submit(self):
+        if self.__status != "draft":
+            raise ValueError(f"Cannot submit from {self.__status}.")
+        
+        self.__status = "submitted"
+        
+    def approve(self, reviewer_id):
+        if not isinstance(reviewer_id, str):
+            raise TypeError("Reviewer ID must be a string.")
+        
+        if not reviewer_id.strip():
+            raise ValueError("Reviewer ID cannot be empty.")
+        
+        self._reviewer_id = reviewer_id.strip()
+        
+        if self.status != "submitted":
+            raise ValueError(f"Cannot submit from {self.status}.")
+        
+        self.__status = "approved"
+        self.is_finalized 
+        
+    def reject(self, reviewer_id, reason):
+        if not isinstance(reviewer_id, str):
+            raise TypeError("Reviewer ID must be a string.") 
+        
+        if not reviewer_id.strip():
+            raise ValueError("Reviewer ID cannot be empty.")
+        
+        self._reviewer_id = reviewer_id.strip()
+        
+        if not isinstance(reason, str):
+            raise TypeError("Rejected reason must be a string.")
+        
+        if not reason.strip():
+            raise ValueError("Rejected reason cannot be empty.")
+        
+        self._rejection_reason = reason.strip()
+        
+        if self.status != "submitted":
+            raise ValueError(f"Cannot submit from {self.status}.")
+        
+        self.__status = "rejected"
+        self.is_finalized
+        
+        
+        # Serialize data
+
 
 expense = ExpenseRequest("R02", "E02", "my best request", 200)
-expense.amount = 400
-print(expense.amount)
