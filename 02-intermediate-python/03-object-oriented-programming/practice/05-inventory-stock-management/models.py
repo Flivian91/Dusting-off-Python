@@ -4,11 +4,14 @@ from copy import deepcopy
 class InventoryItem:
     
     def __init__(self, item_id, name, price, stock=0):
-        if type(item_id) is not str or not item_id.strip():
-            raise ValueError("Invalid Item ID")
+        if not isinstance(item_id, str):
+            raise TypeError("Invalid Item ID.")
+        
+        if not item_id.strip():
+            raise ValueError("Item ID cannot be empty.")
         
         if type(stock) is not int:
-            raise ValueError("Stock must be an integer.")
+            raise TypeError("Stock must be an integer.")
         
         if stock < 0:
            raise ValueError("Stock cannot be negative.") 
@@ -33,7 +36,7 @@ class InventoryItem:
     @name.setter
     def name(self, value):
         if not isinstance(value, str):
-            raise KeyError("Name must be a string")
+            raise TypeError("Name must be a string")
         
         if not value.strip():
             raise ValueError("Name cannot be empty.")
@@ -47,7 +50,7 @@ class InventoryItem:
     @price.setter
     def price(self, value):
         if type(value) is not int:
-            raise ValueError("Price must be a an integer")
+            raise TypeError("Price must be a an integer")
         
         if value <= 0:
             raise ValueError("Price must be greater than zero.")
@@ -81,11 +84,12 @@ class InventoryItem:
         self._validate_quantity(quantity)
         
         if quantity > self._stock:
-            raise ValueError("Inssufficient Stock")
+            raise ValueError("Inssufficient Stock.")
             
         self._stock -= quantity
+        
         self.__movement_history.append( {
-            "type": "sell",
+            "type": "sale",
             "quantity": quantity
         })
     
@@ -101,6 +105,7 @@ class InventoryItem:
             
     # Static method
     @staticmethod
+    # Use the underscore since is an internal implementation
     def _validate_quantity(value):
         if type(value) is not int:
             raise TypeError("Quamtity must ne an integer.")
