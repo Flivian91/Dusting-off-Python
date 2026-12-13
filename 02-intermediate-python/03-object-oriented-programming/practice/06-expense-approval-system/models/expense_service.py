@@ -12,7 +12,7 @@ class ExpenseRequest:
             raise TypeError("Request ID must be a string.")
         
         if not request_id.strip():
-            raise ValueError("Request ID cannot be empty.")
+            raise KeyError("Request ID cannot be empty.")
         
         self._request_id = request_id.strip()
         
@@ -20,7 +20,7 @@ class ExpenseRequest:
             raise TypeError("Employee ID must be a string.")
         
         if not employee_id.strip():
-            raise ValueError("Employee ID cannot be empty.")
+            raise KeyError("Employee ID cannot be empty.")
         
         if not self._is_valid_amount(amount):
             raise ValueError("Amount must be positive integer")
@@ -63,7 +63,7 @@ class ExpenseRequest:
             raise TypeError("Description must be a string.")
         
         if not value.strip():
-            raise ValueError("Description cannot be empty.")
+            raise KeyError("Description cannot be empty.")
         
         if self.__status != "draft":
             raise ValueError("You can only edit description on draft mode.")
@@ -82,8 +82,9 @@ class ExpenseRequest:
         if value < 0 :
             raise ValueError("Amount must be positive.")
         
-        if self.__status != "draft":
+        if self.status != "draft":
             raise ValueError("You can only edit amount on draft mode.")
+        
         
         self._amount = value
         
@@ -99,7 +100,10 @@ class ExpenseRequest:
             raise TypeError("Reviewer ID must be a string.")
         
         if not reviewer_id.strip():
-            raise ValueError("Reviewer ID cannot be empty.")
+            raise KeyError("Reviewer ID cannot be empty.")
+        
+        if reviewer_id == self.employee_id:
+            raise ValueError("An employee cannot review their own request.")
         
         self._reviewer_id = reviewer_id.strip()
         
@@ -114,7 +118,10 @@ class ExpenseRequest:
             raise TypeError("Reviewer ID must be a string.") 
         
         if not reviewer_id.strip():
-            raise ValueError("Reviewer ID cannot be empty.")
+            raise KeyError("Reviewer ID cannot be empty.")
+        
+        if reviewer_id == self.employee_id:
+            raise ValueError("an employee cannot review their own request.")
         
         self._reviewer_id = reviewer_id.strip()
         
@@ -122,7 +129,7 @@ class ExpenseRequest:
             raise TypeError("Rejected reason must be a string.")
         
         if not reason.strip():
-            raise ValueError("Rejected reason cannot be empty.")
+            raise KeyError("Rejected reason cannot be empty.")
         
         self._rejection_reason = reason.strip()
         
@@ -167,5 +174,8 @@ expense_records = {
 }
 expense = ExpenseRequest.from_dict(expense_records)
 expense.submit()
-expense.approve("R01")
-print(expense.is_valid_amount(True))
+# expense.approve("R01")
+expense.reject("R01", "i love")
+expense.amount = 300
+
+print(expense.to_dict())
