@@ -21,6 +21,10 @@ class ExpenseRequest:
         
         if not employee_id.strip():
             raise ValueError("Employee ID cannot be empty.")
+        
+        if not self._is_valid_amount(amount):
+            raise ValueError("Amount must be positive integer")
+        
         self._employee_id = employee_id.strip()
         self.description = description
         self.amount = amount
@@ -136,6 +140,32 @@ class ExpenseRequest:
             "employee_id": self.employee_id,
             "description": self.description,
             "amount": self.amount,
+            "status": self.status
         }
+    
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["request_id"],
+            data["employee_id"],
+            data["description"],
+            data["amount"]
+        )
+    
+    @staticmethod
+    def _is_valid_amount(value):
+        return (
+            type(value) is int and 
+            value > 0
+        )
 
-expense = ExpenseRequest("R02", "E02", "my best request", 200)
+expense_records = {
+    "request_id": "R01",
+    "employee_id": "E01",
+    "description": "I love coding",
+    "amount": 3000
+}
+expense = ExpenseRequest.from_dict(expense_records)
+expense.submit()
+expense.approve("R01")
+print(expense.is_valid_amount(True))
