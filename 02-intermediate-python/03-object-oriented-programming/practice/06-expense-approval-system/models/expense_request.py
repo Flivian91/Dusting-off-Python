@@ -165,17 +165,3 @@ class ExpenseRequest:
             type(value) is int and 
             value > 0
         )
-
-expense_records = {
-    "request_id": "R01",
-    "employee_id": "E01",
-    "description": "I love coding",
-    "amount": 3000
-}
-expense = ExpenseRequest.from_dict(expense_records)
-expense.submit()
-# expense.approve("R01")
-expense.reject("R01", "i love")
-expense.amount = 300
-
-print(expense.to_dict())
