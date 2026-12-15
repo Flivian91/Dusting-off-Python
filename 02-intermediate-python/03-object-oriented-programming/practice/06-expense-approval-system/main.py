@@ -14,7 +14,7 @@ def main():
     service = ExpenseService()
 
     print(expense.amount)
-
+    print(service._requests)
 
 if __name__ == "__main__":
     main()
