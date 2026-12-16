@@ -71,6 +71,19 @@ class ExpenseService:
             if request.employee_id == employee_id.strip()
         ]
     
+    def get_sorted_requests(self, descending = False):
+        if type(descending) is not bool:
+            raise TypeError("Invalid sort order.")
+        
+        return [
+            request for request in sorted(
+                self.requests.values(), 
+                key=lambda request: request.amount,
+                reverse = descending 
+            )
+        ]
+        
+        
         
         
         
