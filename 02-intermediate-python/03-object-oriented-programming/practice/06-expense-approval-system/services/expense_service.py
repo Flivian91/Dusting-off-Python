@@ -1,34 +1,35 @@
 from models.expense_request import ExpenseRequest
 class ExpenseService:
-    available_status = {"draft", "submitted", "approved", "rejected"}
+    available_status = frozenset({"draft", "submitted", "approved", "rejected"})
     
     def __init__(self):
         self._requests = {}
     
-    @property
-    def requests(self):
-        return self._requests
         
     def add_request(self, request):
         if not isinstance(request, ExpenseRequest):
             raise TypeError("Enter a valid expense request.")
         
-        request_id = request.request_id
+        request_id = request._request_id
         
-        if request_id in self.requests:
+        if request_id in self._requests:
             raise ValueError("Request ID already exists.")
         
         self._requests[request_id] = request
     
     def get_request(self, request_id):
-        id = request_id.strip()
-        if not id:
-            raise ValueError("Request Id cannot be empty.")
+        if type(request_id) is not str:
+            raise TypeError("Request ID must be a string.")
         
-        if id not in self.requests:
+        normalized_request_id = request_id.strip()
+        
+        if not normalized_request_id:
+            raise ValueError("Request ID cannot be empty.")
+        
+        if normalized_request_id not in self._requests:
             raise KeyError("Request ID does not exists.")
 
-        return self._requests[id]
+        return self._requests[normalized_request_id]
     
     def submit_request(self, request_id):
         request = self.get_request(request_id)
@@ -47,73 +48,81 @@ class ExpenseService:
     
 
     def get_by_status(self, status):
-        if status.strip() not in ExpenseService.available_status:
+        if type(status) is not str:
+            raise TypeError("Request Status must be a string.")
+        
+        normalized_status = status.strip()
+        
+        if normalized_status not in ExpenseService.available_status:
             raise ValueError("Status not found!!.")
         
         return [
-            request for request in self.requests.values()
-            if request.status == status.strip()
+            request for request in self._requests.values()
+            if request.status == normalized_status
             ]
     
     def get_by_employee(self, employee_id):
-        if not employee_id.strip():
+        if type(employee_id) is not str:
+            raise TypeError("Employee ID must be a string.")
+        
+        normalized_employee_id = employee_id.strip()
+        if not normalized_employee_id:
             raise ValueError('Employee ID cannot be empty.')
         
         available_employee = {
-            request.employee_id for request in self.requests.values()
+            request.employee_id for request in self._requests.values()
             }
         
-        if employee_id.strip() not in available_employee:
+        if normalized_employee_id not in available_employee:
             raise ValueError("Employee ID does not exists.")
         
         return [
-            request.request_id for request in self.requests.values()
-            if request.employee_id == employee_id.strip()
+            request for request in self._requests.values()
+            if request.employee_id == normalized_employee_id
         ]
     
     def get_sorted_requests(self, descending = False):
         if type(descending) is not bool:
             raise TypeError("Invalid sort order.")
         
-        return [
-            request for request in sorted(
-                self.requests.values(), 
+        return  sorted(
+                self._requests.values(), 
                 key=lambda request: request.amount,
                 reverse = descending 
             )
-        ]
+        
         
     def get_summary(self):
-        total_requests = len(self.requests)
+        total_requests = len(self._requests)
         
         draft_count = len([
-            request for request in self.requests.values() 
+            request for request in self._requests.values() 
             if request.status == "draft"
         ]
         )
         
         submitted_count = len([
-            request for request in self.requests.values() 
+            request for request in self._requests.values() 
             if request.status == "submitted"
         ]
         )
         
         
         approved_count = len ([
-            request for request in self.requests.values()
+            request for request in self._requests.values()
             if request.status == "approved"
         ]
         )
         
         rejected_count = len([
-            request for request in self.requests.values()
+            request for request in self._requests.values()
             if request.status == "rejected"
         ]
         )
         
         
         total_approved_amount= sum([
-            request.amount for request in self.requests.values()
+            request.amount for request in self._requests.values()
             if request.status == "approved"
         ])
         
