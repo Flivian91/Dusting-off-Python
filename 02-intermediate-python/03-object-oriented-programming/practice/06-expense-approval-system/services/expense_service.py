@@ -48,7 +48,7 @@ class ExpenseService:
 
     def get_by_status(self, status):
         if status.strip() not in ExpenseService.available_status:
-            raise KeyError("Status not found!!.")
+            raise ValueError("Status not found!!.")
         
         return [
             request for request in self.requests.values()
