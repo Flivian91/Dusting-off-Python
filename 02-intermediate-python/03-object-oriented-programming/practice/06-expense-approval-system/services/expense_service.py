@@ -83,6 +83,49 @@ class ExpenseService:
             )
         ]
         
+    def get_summary(self):
+        total_requests = len(self.requests)
+        
+        draft_count = len([
+            request for request in self.requests.values() 
+            if request.status == "draft"
+        ]
+        )
+        
+        submitted_count = len([
+            request for request in self.requests.values() 
+            if request.status == "submitted"
+        ]
+        )
+        
+        
+        approved_count = len ([
+            request for request in self.requests.values()
+            if request.status == "approved"
+        ]
+        )
+        
+        rejected_count = len([
+            request for request in self.requests.values()
+            if request.status == "rejected"
+        ]
+        )
+        
+        
+        total_approved_amount= sum([
+            request.amount for request in self.requests.values()
+            if request.status == "approved"
+        ])
+        
+        return {
+            "total_requests": total_requests,
+            "draft": draft_count,
+            "submitted": submitted_count,
+            "approved": approved_count,
+            "rejected": rejected_count,
+            "total_approved_amount": total_approved_amount
+        }
+        
         
         
         
