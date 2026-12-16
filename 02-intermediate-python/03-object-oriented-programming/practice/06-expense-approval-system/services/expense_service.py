@@ -18,4 +18,14 @@ class ExpenseService:
             raise ValueError("Request ID already exists.")
         
         self._requests[request_id] = request
+    
+    def get_request(self, request_id):
+        id = request_id.strip()
+        if not id:
+            raise ValueError("Request Id cannot be empty.")
+        
+        if id not in self.requests:
+            raise KeyError("Request ID does not exists.")
+
+        return self._requests[id]
         
