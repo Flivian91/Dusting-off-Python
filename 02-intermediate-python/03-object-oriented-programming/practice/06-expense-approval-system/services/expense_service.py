@@ -33,3 +33,8 @@ class ExpenseService:
         request = self.get_request(request_id)
         
         request.submit()
+        
+    def approve_request(self, request_id, reviewer_id):
+        request = self.get_request(request_id)
+        
+        request.approve(reviewer_id)
