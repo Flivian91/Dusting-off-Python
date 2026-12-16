@@ -28,4 +28,8 @@ class ExpenseService:
             raise KeyError("Request ID does not exists.")
 
         return self._requests[id]
+    
+    def submit_request(self, request_id):
+        request = self.get_request(request_id)
         
+        request.submit()
