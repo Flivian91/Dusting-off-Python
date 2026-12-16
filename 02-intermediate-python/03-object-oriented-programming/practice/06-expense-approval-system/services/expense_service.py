@@ -50,7 +50,12 @@ class ExpenseService:
         if status.strip() not in ExpenseService.available_status:
             raise KeyError("Status not found!!.")
         
-        return [request for request in self.requests.values() if request.status == status.strip()]
+        return [
+            request for request in self.requests.values()
+            if request.status == status.strip()
+            ]
+    
+    
         
         
         
