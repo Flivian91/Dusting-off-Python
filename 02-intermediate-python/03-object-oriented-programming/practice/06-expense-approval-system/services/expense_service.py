@@ -38,3 +38,8 @@ class ExpenseService:
         request = self.get_request(request_id)
         
         request.approve(reviewer_id)
+    
+    def reject_request(self, request_id, reviewer_id, reason):
+        request = self.get_request(request_id)
+        
+        request.reject(reviewer_id, reason)
