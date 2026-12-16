@@ -1,5 +1,6 @@
 from models.expense_request import ExpenseRequest
 class ExpenseService:
+    available_status = {"draft", "submitted", "approved", "rejected"}
     
     def __init__(self):
         self._requests = {}
@@ -43,3 +44,13 @@ class ExpenseService:
         request = self.get_request(request_id)
         
         request.reject(reviewer_id, reason)
+    
+
+    def get_by_status(self, status):
+        if status.strip() not in ExpenseService.available_status:
+            raise KeyError("Status not found!!.")
+        
+        return [request for request in self.requests.values() if request.status == status.strip()]
+        
+        
+        
