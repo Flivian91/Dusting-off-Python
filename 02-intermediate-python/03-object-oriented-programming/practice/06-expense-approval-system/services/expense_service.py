@@ -1,15 +1,21 @@
-
+from models.expense_request import ExpenseRequest
 class ExpenseService:
     
     def __init__(self):
-        self._requests = []
+        self._requests = {}
     
     @property
     def requests(self):
         return self._requests
         
     def add_request(self, request):
-        if not request:
-            raise KeyError("No request submited")
+        if not isinstance(request, ExpenseRequest):
+            raise TypeError("Enter a valid expense request.")
         
-        self._requests.append(request)
+        request_id = request.request_id
+        
+        if request_id in self.requests:
+            raise ValueError("Request ID already exists.")
+        
+        self._requests[request_id] = request
+        
