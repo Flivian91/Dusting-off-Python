@@ -55,6 +55,21 @@ class ExpenseService:
             if request.status == status.strip()
             ]
     
+    def get_by_employee(self, employee_id):
+        if not employee_id.strip():
+            raise ValueError('Employee ID cannot be empty.')
+        
+        available_employee = {
+            request.employee_id for request in self.requests.values()
+            }
+        
+        if employee_id.strip() not in available_employee:
+            raise ValueError("Employee ID does not exists.")
+        
+        return [
+            request.request_id for request in self.requests.values()
+            if request.employee_id == employee_id.strip()
+        ]
     
         
         
