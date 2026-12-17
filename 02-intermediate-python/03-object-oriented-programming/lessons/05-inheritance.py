@@ -1,0 +1,187 @@
+# PART 6: -INHERITANCE
+
+## Lesson 6.1 - Fundamentals of inheritance
+"""
+-Inheritance is an object oriented programming mechanism that allow a class to inherit attributes and methods from another class
+and optionally extend or redefine its behaviour
+-The existing class is called the parent class, Base class or superclass
+-The class that inherits from it i called child class, Derivered class or subclass
+"""
+class User:
+    """Parent class"""
+    def login(self):
+        return "Login successfully"
+
+class Customer(User):
+    """Child class"""
+    pass
+
+customer = Customer()
+print(customer.login())
+
+
+class Employee:
+    def __init__(self, employee_id, name, salary):
+        self.employee_id = employee_id
+        self.name = name
+        self.salary = salary
+
+    def get_annual_salary(self):
+        return self.salary * 12
+
+    def get_details(self):
+        return {
+            "employee_id": self.employee_id,
+            "name": self.name,
+            "salary": self.salary
+        }
+
+class Manager(Employee):
+    pass
+
+class Developer(Employee):
+    pass
+
+manager = Manager("M01", "Flivian", 300000)
+developer = Developer("D01", "Alex", 400000)
+
+print(manager.name)
+print(manager.get_annual_salary())
+
+print(developer.name)
+print(developer.get_annual_salary())
+
+
+# Extending a parent class with new methods
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def get_annual_salary(self):
+        return self.salary * 12
+
+class Manager(Employee):
+    def get_annual_bonus(self):
+        return self.salary * 12 * 0.10
+
+class Developer(Employee):
+    def get_training_allowance(self):
+        return 15000
+
+manager = Manager("James", 80000)
+developer = Developer("Sarah", 60000)
+
+print(manager.get_annual_salary())
+print(manager.get_annual_bonus())
+
+print(developer.get_annual_salary())
+print(developer.get_training_allowance())
+
+# Combining inheritance with encapsulation
+class Product:
+    def __init__(self, product_id, name, price):
+        if not isinstance(product_id, str):
+            raise TypeError("Product ID must be a string.")
+
+        if not product_id.strip():
+            raise ValueError("Product ID cannot be empty.")
+
+        self.__product_id = product_id.strip()
+        self.name = name
+        self.price = price
+        self.__is_active = True
+
+    @property
+    def product_id(self):
+        return self.__product_id
+
+    @property
+    def name(self):
+        return self.__name
+
+    @name.setter
+    def name(self, value):
+        if not isinstance(value, str):
+            raise TypeError("Name must be a string.")
+
+        if not value.strip():
+            raise ValueError("Name cannot be empty.")
+
+        self.__name = value.strip()
+
+    @property
+    def price(self):
+        return self.__price
+
+    @price.setter
+    def price(self, value):
+        if type(value) is not int:
+            raise TypeError("Price must be an integer.")
+
+        if value <= 0:
+            raise ValueError("Price must be positive.")
+
+        self.__price = value
+
+    @property
+    def is_active(self):
+        return self.__is_active
+
+    def activate(self):
+        self.__is_active = True
+
+    def deactivate(self):
+        self.__is_active = False
+
+    def to_dict(self):
+        return {
+            "product_id": self.product_id,
+            "name": self.name,
+            "price": self.price,
+            "is_active": self.is_active
+        }
+
+class PhysicalProduct(Product):
+    def requires_shipping(self):
+        return True
+
+class DigitalProduct(Product):
+    def get_delivery_method(self):
+        return "digital_download"
+    
+    
+laptop = PhysicalProduct(
+    "P001", "Laptop", 85000
+)
+
+ebook = DigitalProduct(
+    "P002", "Python Backend Guide", 1500
+)
+
+print(laptop.requires_shipping())
+print(ebook.get_delivery_method())
+
+laptop.deactivate()
+
+print(laptop.to_dict())
+print(ebook.is_active)
+
+
+
+class Repository:
+    def identify(self):
+        return type(self).__name__
+
+class ProductRepository(Repository):
+    pass
+
+class UserRepository(Repository):
+    pass
+
+repository1 = ProductRepository()
+repository2 = UserRepository()
+
+print(repository1.identify())
+print(repository2.identify())
+print(Repository().identify())
