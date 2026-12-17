@@ -74,3 +74,10 @@ class Developer(Employee):
     def get_technical_allowance(self):
         return 5000
 
+class Manager(Employee):
+    def get_annual_bonus(self):
+        return self.monthly_salary * 12 * 0.15
+    
+    def get_management_allowance(self):
+        return 10000
+    
