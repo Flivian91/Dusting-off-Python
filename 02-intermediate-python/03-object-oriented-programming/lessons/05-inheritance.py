@@ -275,4 +275,21 @@ developer = Developer("Flivian", 1000)
 -Always expose the protected attributes through a property or method.
 """
 
+# Lesson 6.4 - Types of Inheritance and Type Checking
+"""
+Types of inheritance
+1. Single Inheritance - Occurs when on subclass inherits parent class behaviours directly
+2. Multilevel Inheritance - Occurs when a subclass inherits behaviours of another subclass
+3. Hirachical Inheritance - Occurs when multiple subclass inherits behaviours form on parent class
+4. Multiple Inheritance - Occurs when One subclass inherits behaviours from multiple parents
+5. Hybrid Inheritance - combines many inheritance types
+
+Type Checking
+-isinstance() function checks where the object is an instance of a class or a subclass
+-issubclass() function checks for relationship btwn class and its subclass
+-On issubclass a class is a subclass of itself.
+"""
+
+
+
 
