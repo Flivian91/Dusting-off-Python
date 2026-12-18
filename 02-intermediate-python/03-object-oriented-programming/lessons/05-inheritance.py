@@ -290,6 +290,99 @@ Type Checking
 -On issubclass a class is a subclass of itself.
 """
 
+# Lesson 6.5 - Method Resolution Order, Diamond Problem and Cooperative Inheritance.
+class A:
+    pass
 
 
+class B:
+    pass
 
+
+class C(A, B):
+    pass
+
+
+# print([cls.__name__ for cls in C.mro()])
+
+# The Diamond Problem
+class A:
+    def display(self):
+        print("A")
+
+
+class B(A):
+    def display(self):
+        print("B")
+
+
+class C(A):
+    def display(self):
+        print("C")
+
+
+class D(B, C):
+    pass
+
+# print([cls.__name__ for cls in D.__mro__])
+# Understanding the true behaviour of super()
+
+class A:
+    def display(self):
+        print("A")
+
+
+class B(A):
+    def display(self):
+        print("B")
+        super().display()
+
+
+class C(A):
+    def display(self):
+        print("C")
+        super().display()
+
+
+class D(B, C):
+    def display(self):
+        print("D")
+        super().display()
+        
+# D, B, C, A
+obj = D()
+obj.display()
+
+# Mixins in backend application
+class BaseModel:
+    def __init__(self, record_id):
+        self.record_id = record_id
+
+    def to_dict(self):
+        return {
+            "record_id": self.record_id
+        }
+
+
+class TypeMixin:
+    def to_dict(self):
+        data = super().to_dict()
+        data["type"] = type(self).__name__
+        return data
+
+
+class VersionMixin:
+    version = 1
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["version"] = self.version
+        return data
+
+
+class Product(TypeMixin, VersionMixin, BaseModel):
+    pass
+
+product = Product("P001")
+
+print(product.to_dict())
