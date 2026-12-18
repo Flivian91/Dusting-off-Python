@@ -262,3 +262,17 @@ developer = Developer("Flivian", 1000)
 
 # print(manager.get_annual_compensation())
 # print(developer.get_annual_compensation())
+
+# Lesson 6.3 -Inherited Attributes, properties and Encapsulation
+# # 1. Accessing modifiers in inheritance.
+"""
+-Public atributes can be accessed directly by subclasses.
+-Protected attributes which single userscore indicates is intended for internal use by the class and its subclasses.
+"""
+
+# # 2. Private attributes and name mangling.
+"""
+-Always expose the protected attributes through a property or method.
+"""
+
+
