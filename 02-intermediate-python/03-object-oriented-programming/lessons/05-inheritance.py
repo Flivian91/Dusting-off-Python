@@ -17,7 +17,7 @@ class Customer(User):
     pass
 
 customer = Customer()
-print(customer.login())
+# print(customer.login())
 
 
 class Employee:
@@ -45,11 +45,11 @@ class Developer(Employee):
 manager = Manager("M01", "Flivian", 300000)
 developer = Developer("D01", "Alex", 400000)
 
-print(manager.name)
-print(manager.get_annual_salary())
+# print(manager.name)
+# print(manager.get_annual_salary())
 
-print(developer.name)
-print(developer.get_annual_salary())
+# print(developer.name)
+# print(developer.get_annual_salary())
 
 
 # Extending a parent class with new methods
@@ -72,11 +72,11 @@ class Developer(Employee):
 manager = Manager("James", 80000)
 developer = Developer("Sarah", 60000)
 
-print(manager.get_annual_salary())
-print(manager.get_annual_bonus())
+# print(manager.get_annual_salary())
+# print(manager.get_annual_bonus())
 
-print(developer.get_annual_salary())
-print(developer.get_training_allowance())
+# print(developer.get_annual_salary())
+# print(developer.get_training_allowance())
 
 # Combining inheritance with encapsulation
 class Product:
@@ -159,13 +159,13 @@ ebook = DigitalProduct(
     "P002", "Python Backend Guide", 1500
 )
 
-print(laptop.requires_shipping())
-print(ebook.get_delivery_method())
+# print(laptop.requires_shipping())
+# print(ebook.get_delivery_method())
 
-laptop.deactivate()
+# laptop.deactivate()
 
-print(laptop.to_dict())
-print(ebook.is_active)
+# print(laptop.to_dict())
+# print(ebook.is_active)
 
 
 
@@ -182,6 +182,83 @@ class UserRepository(Repository):
 repository1 = ProductRepository()
 repository2 = UserRepository()
 
-print(repository1.identify())
-print(repository2.identify())
-print(Repository().identify())
+# print(repository1.identify())
+# print(repository2.identify())
+# print(Repository().identify())
+
+# Lesson 6.2 Constructors, super() and Method Overriding
+# super() returns a proxy object that allows a class to access methods accordgin to python`s method resolution order(MRO)
+class Employee:
+    def __init__(self, employee_id, name, salary):
+        self.employee_id = employee_id
+        self.name = name
+        self.salary = salary
+
+
+class Developer(Employee):
+    def __init__(self, employee_id, name, salary, language):
+        super().__init__(employee_id, name, salary)
+
+        self.language = language
+
+developer = Developer(
+    "EMP001", "James", 70000, "Python"
+)
+
+# print(developer.employee_id)
+# print(developer.name)
+# print(developer.salary)
+# print(developer.language)
+
+# Method Overriding
+# Occurs when a subclass defines a method with the same name as an inherited method, providing its own implementation
+class Notification:
+    def send(self):
+        return "Sending notification"
+
+
+class EmailNotification(Notification):
+    def send(self):
+        return "Sending email notification"
+
+
+class SMSNotification(Notification):
+    def send(self):
+        return "Sending SMS notification"
+    
+notification = Notification()
+email = EmailNotification()
+sms = SMSNotification()
+
+# print(notification.send())
+# print(email.send())
+# print(sms.send())
+
+# Extending inherited methods using super()
+
+class Employee:
+    def __init__(self, name, monthly_salary):
+        self.name = name
+        self.monthly_salary = monthly_salary
+
+    def get_annual_compensation(self):
+        return self.monthly_salary * 12
+
+
+class Manager(Employee):
+    def get_annual_compensation(self):
+        annual_salary = super().get_annual_compensation()
+
+        bonus = annual_salary * 15 // 100
+
+        return annual_salary + bonus
+
+class Developer(Employee):
+    def get_annual_compensation(self):
+        return 3000 + super().get_annual_compensation()
+    
+manager = Manager("Sarah", 100000)
+developer = Developer("Flivian", 1000)
+
+# print(manager.get_annual_compensation())
+# print(developer.get_annual_compensation())
