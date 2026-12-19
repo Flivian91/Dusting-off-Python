@@ -44,7 +44,7 @@ class Product:
             raise TypeError("Price must be an integer.")
         
         if value <= 0:
-            raise ValueError("Price must be positivie.")
+            raise ValueError("Price must be positive.")
         
         self.__price = value
         
