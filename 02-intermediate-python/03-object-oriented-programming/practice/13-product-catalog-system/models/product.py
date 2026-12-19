@@ -1,5 +1,5 @@
 class Product:
-    def __int__(self, product_id, name, price, category):
+    def __init__(self, product_id, name, price, category):
         if not isinstance(product_id, str):
             raise TypeError("Product ID must be a string.")
         
@@ -61,4 +61,34 @@ class Product:
             raise ValueError("Category cannot be empty.")
         
         self.__category = value
+    
+    def activate(self):
+        self.__is_active = True
         
+    def deactivate(self):
+        self.__is_active = False
+        
+    def get_total_price(self):
+        return self.price
+    
+    def get_discounted_price(self, percentage):
+        if type(percentage) is not int:
+            raise TypeError("Discount percentage must be an integer.")
+        
+        if not 0 <= percentage <= 100:
+            raise ValueError("Discount percentage must be between 0 and 100.")
+        
+        return self.price * percentage // 100
+    
+    def to_dict(self):
+        return {
+            "product_id": self.product_id,
+            "name": self.name,
+            "price": self.price,
+            "category": self.category,
+            "is_active": self.is_active
+        }
+    
+    @classmethod
+    def get_product_type(cls):
+        return cls.__name__
