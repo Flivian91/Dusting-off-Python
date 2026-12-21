@@ -126,5 +126,24 @@ class CatalogService:
                 )
         ]
         return sorted_products
+    
+    def export_catalog(self):
+        pass
+    
+    def get_summary(self):
+        total_products = len(self.get_all_products())
+        active_products = len(self.get_active_products())
+        total_catalog_price = sum(
+            product.get_total_price() for product in self.__products.values()
+            )
+        average_price = total_catalog_price / total_products
+        
+        return {
+            "total_products": total_products,
+            "active_products": active_products,
+            "total_catalog_price": total_catalog_price,
+            "average_price": average_price
+        }
+        
         
         
