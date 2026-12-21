@@ -80,7 +80,12 @@ class CatalogService:
         product.deactivate()
     
     def get_all_products(self):
-        return [product for product in self.__products.values()]
+        return [
+            product for product in self.__products.values()
+        ]
     
-    
+    def get_active_products(self):
+        return [
+            product for product in self.__products.values() if product.is_active
+        ]
         
