@@ -78,4 +78,9 @@ class CatalogService:
         product = self.get_product(normalized_product_id)
         
         product.deactivate()
+    
+    def get_all_products(self):
+        return [product for product in self.__products.values()]
+    
+    
         
