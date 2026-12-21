@@ -89,3 +89,26 @@ class CatalogService:
             product for product in self.__products.values() if product.is_active
         ]
         
+    def get_by_category(self, category):
+        if not isinstance(category, str):
+            raise TypeError("Category must be a string.")
+        
+        normalized_category = category.strip().lower()
+        
+        if not normalized_category:
+            raise ValueError("Category cannot be empty.")
+        
+        available_categories = {
+            product.category for product in self.get_all_products()
+            }
+        
+        if normalized_category not in available_categories:
+            raise KeyError("Category does not exists.")
+        
+        products = [
+            product for product in self.__products.values() if product.category == category
+        ]
+        
+        return products
+        
+        
