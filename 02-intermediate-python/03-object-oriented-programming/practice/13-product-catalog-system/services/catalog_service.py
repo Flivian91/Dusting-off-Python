@@ -86,7 +86,8 @@ class CatalogService:
     
     def get_active_products(self):
         return [
-            product for product in self.__products.values() if product.is_active
+            product for product in self.__products.values()
+            if product.is_active
         ]
         
     def get_by_category(self, category):
@@ -106,9 +107,24 @@ class CatalogService:
             raise KeyError("Category does not exists.")
         
         products = [
-            product for product in self.__products.values() if product.category == category
+            product for product in self.__products.values()
+            if product.category == category
         ]
         
         return products
+    
+    def get_sorted_products(self, reversed=False):
+        if reversed not in (True, False):
+            raise ValueError("Reverse order must be Tru or False.")
+        
+        sorted_products = [
+            product for product in
+            sorted(
+                self.__products.values(), 
+                key=lambda product: product.get_total_price(),
+                reverse=reversed
+                )
+        ]
+        return sorted_products
         
         
