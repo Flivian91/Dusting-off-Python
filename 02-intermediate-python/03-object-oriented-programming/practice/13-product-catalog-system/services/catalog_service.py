@@ -43,6 +43,39 @@ class CatalogService:
             raise ValueError("Product ID cannot be empty.")
         
         if normalized_product_id not in self.__products:
-            raise KeyError("Product ID doest not exist.")
+            raise KeyError("Product ID does not exist.")
         
         self.__products.pop(product_id)
+    
+    def activate_product(self, product_id):
+        if not isinstance(product_id, str):
+            raise TypeError("Product ID must be a string.")
+        
+        normalized_product_id = product_id.strip()
+        
+        if not normalized_product_id:
+            raise ValueError("Product ID cannot be empty.")
+        
+        if normalized_product_id not in self.__products:
+            raise KeyError("Product ID does not exist.")
+        
+        product = self.get_product(normalized_product_id)
+        
+        product.activate()
+        
+    def deactivate_product(self, product_id):
+        if not isinstance(product_id, str):
+            raise TypeError("Product ID must be a string.")
+        
+        normalized_product_id = product_id.strip()
+        
+        if not normalized_product_id:
+            raise ValueError("Product ID cannot be empty.")
+        
+        if normalized_product_id not in self.__products:
+            raise KeyError("Product ID does not exists.")
+        
+        product = self.get_product(normalized_product_id)
+        
+        product.deactivate()
+        
