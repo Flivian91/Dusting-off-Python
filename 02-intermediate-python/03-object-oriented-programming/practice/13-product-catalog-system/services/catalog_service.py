@@ -128,7 +128,9 @@ class CatalogService:
         return sorted_products
     
     def export_catalog(self):
-        pass
+        return [
+            product.to_dict() for product in self.__products.values()
+        ]
     
     def get_summary(self):
         total_products = len(self.get_all_products())
