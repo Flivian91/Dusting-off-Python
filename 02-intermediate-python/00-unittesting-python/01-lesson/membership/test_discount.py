@@ -67,11 +67,10 @@ def test_unsuccessful_not_member():
     # Arrage
     amount = 0
     is_member = False
-    expected_output = 0
     
     # Act
     try:
-        actual_output = discount.calculate_total(amount, is_member)
+        discount.calculate_total(amount, is_member)
     except ValueError:
         pass
     
@@ -82,3 +81,20 @@ def test_unsuccessful_not_member():
     print("Test passed.")
     
 test_unsuccessful_not_member()
+
+def test_unsuccessful_negative_amount():
+    amount = -100
+    is_member = False
+    
+    try:
+        discount.calculate_total(amount, is_member)
+        
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Expected behaviour.")
+    
+    print("value error received")
+    
+test_unsuccessful_negative_amount()
