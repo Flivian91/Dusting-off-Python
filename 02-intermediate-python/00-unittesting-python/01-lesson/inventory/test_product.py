@@ -130,3 +130,21 @@ def test_sell_zero_quantity():
     print("Rejected negative quantity.")
 
 # test_sell_zero_quantity()
+
+def test_successful_restock():
+    """Test successful restock."""
+    # Arrange
+    stock = 10
+    quantity = 5
+    expected_output = 15
+    
+    # Act
+    p = product.Product("Laptop", stock)
+    p.restock(quantity)
+    
+    # Assert
+    assert p.stock == expected_output, "Failed to restock."
+    
+    print("Test passed.")
+
+# test_successful_restock()
