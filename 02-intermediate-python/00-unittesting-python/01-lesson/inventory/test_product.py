@@ -68,3 +68,21 @@ def test_successful_sale():
     print("Test passed.")
 
 # test_successful_sale()
+
+def test_sell_all_available_stock():
+    """Test sell all the available stock."""
+    # Arrange
+    stock = 10
+    quantity = 10
+    expected_output = 0
+    
+    # Act
+    p = product.Product("Laptop", stock)
+    p.sell(quantity)
+        
+    # Assert
+    assert p.stock == expected_output
+    
+    print("Test passed.")
+
+# test_sell_all_available_stock()
