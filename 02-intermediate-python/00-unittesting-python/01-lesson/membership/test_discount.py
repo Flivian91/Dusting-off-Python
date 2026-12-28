@@ -1,6 +1,6 @@
 import discount
 def test_successful_member():
-    # Arrage
+    # Arrange
     amount = 1000
     is_member = True
     expected_output = 900
@@ -31,7 +31,7 @@ def test_successfull_not_member():
     
 # test_successfull_not_member()
 def test_successfull_member_2():
-    # Arrage
+    # Arrange
     amount = 500
     is_member = True
     expected_output = 450
@@ -46,7 +46,7 @@ def test_successfull_member_2():
 
 # test_successfull_member_2()
 def test_unsuccessful_member():
-    # Arrage
+    # Arrange
     amount = 0
     is_member = True
     expected_output = 0
@@ -64,7 +64,7 @@ def test_unsuccessful_member():
 # test_unsuccessful_member()
 
 def test_unsuccessful_not_member():
-    # Arrage
+    # Arrange
     amount = 0
     is_member = False
     
@@ -83,9 +83,11 @@ def test_unsuccessful_not_member():
 test_unsuccessful_not_member()
 
 def test_unsuccessful_negative_amount():
+    # Arrange
     amount = -100
     is_member = False
     
+    # Act
     try:
         discount.calculate_total(amount, is_member)
         
