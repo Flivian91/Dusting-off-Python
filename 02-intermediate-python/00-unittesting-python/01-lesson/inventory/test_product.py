@@ -108,3 +108,25 @@ def test_sell_excessive_quantity():
     print("Rejected excess sell.")
 
 # test_sell_excessive_quantity()
+
+def test_sell_zero_quantity():
+    """Test sell zero quantity."""
+    # Arrange 
+    stock = 10
+    quantity = -2 
+    
+    # Act
+    try:
+        p = product.Product("Laptop", stock)
+        p.sell(quantity)
+    
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Unexpected behaviour.")
+    
+    print(p.stock)
+    print("Rejected negative quantity.")
+
+# test_sell_zero_quantity()
