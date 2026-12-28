@@ -130,6 +130,27 @@ def test_sell_zero_quantity():
     print("Rejected negative quantity.")
 
 # test_sell_zero_quantity()
+def test_sell_from_empty_inventory():
+    """Test sell from empty inventory."""
+    # Arrange
+    stock = 0
+    quantity = 1
+    
+    # Act
+    try:
+        p = product.Product("Laptop", stock)
+        p.sell(quantity)
+        
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Unexpected behaviour.")
+    
+    print(p.stock)
+    print("Test passed.")
+
+# test_sell_from_empty_inventory()
 
 def test_successful_restock():
     """Test successful restock."""
