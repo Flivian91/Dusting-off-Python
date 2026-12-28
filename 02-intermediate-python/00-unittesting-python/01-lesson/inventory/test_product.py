@@ -49,4 +49,22 @@ def test_invalid_product_stock_raises_value_error():
     
     print("Rejected negative values.")
 
-test_invalid_product_stock_raises_value_error()
+# test_invalid_product_stock_raises_value_error()
+
+def test_successful_sale():
+    """Test successful sale."""
+    # Arrange
+    quantity = 3
+    stock = 10
+    expected_output = 4
+    
+    # Act
+    p = product.Product("Laptop", stock)
+    p.sell(quantity)
+    
+    # Assert
+    assert p.stock == expected_output, "Insufficient stock."
+    
+    print("Test passed.")
+
+# test_successful_sale()
