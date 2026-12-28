@@ -17,6 +17,7 @@ def test_valid_product_stock():
 # test_valid_product_stock()
 
 def test_zero_product_stock():
+    """Test zero product stock constructor."""
     # Arrange
     stock = 0
     expected_output = 0
@@ -29,4 +30,23 @@ def test_zero_product_stock():
     
     print("Test passed")
     
-test_zero_product_stock()
+# test_zero_product_stock()
+
+def test_invalid_product_stock_raises_value_error():
+    """Test invalid product stock constructor."""
+    # Arrange
+    stock = -1
+    
+    # Act
+    try:
+        product.Product("Laptop", stock)
+    
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Expected behaviour.")
+    
+    print("Rejected negative values.")
+
+test_invalid_product_stock_raises_value_error()
