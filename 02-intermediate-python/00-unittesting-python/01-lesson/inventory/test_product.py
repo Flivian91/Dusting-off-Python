@@ -45,7 +45,7 @@ def test_invalid_product_stock_raises_value_error():
         pass
     
     else:
-        raise AssertionError("Expected behaviour.")
+        raise AssertionError("Unexpected behaviour.")
     
     print("Rejected negative values.")
 
@@ -86,3 +86,25 @@ def test_sell_all_available_stock():
     print("Test passed.")
 
 # test_sell_all_available_stock()
+
+def test_sell_excessive_quantity():
+    """Test selll excessive quantity."""
+    # Arrange
+    stock = 10
+    quantity = 11
+    
+    # Act
+    try:
+        p = product.Product("Laptop", stock)
+        p.sell(quantity)
+    
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Unexpected behaviour.")
+    
+    print(p.stock)
+    print("Rejected excess sell.")
+
+# test_sell_excessive_quantity()
