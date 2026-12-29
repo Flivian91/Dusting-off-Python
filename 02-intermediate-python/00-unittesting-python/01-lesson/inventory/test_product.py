@@ -169,3 +169,21 @@ def test_successful_restock():
     print("Test passed.")
 
 # test_successful_restock()
+
+def test_restock_empty_inventory():
+    """Test restock empty inventory."""
+    # Arrange
+    stock = 0
+    quantity = 5
+    expected_output = 5
+    
+    # Act
+    p = product.Product("Laptop", stock)
+    p.restock(quantity)
+    
+    # Assert
+    assert p.stock == expected_output, "Failed to restock."
+    
+    print("Test passed.")
+
+# test_restock_empty_inventory()
