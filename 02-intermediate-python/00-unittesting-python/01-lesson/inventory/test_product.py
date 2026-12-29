@@ -187,3 +187,25 @@ def test_restock_empty_inventory():
     print("Test passed.")
 
 # test_restock_empty_inventory()
+
+def test_restock_zero_quantity():
+    """Test restock zero quantity."""
+    # Arrange
+    stock = 10
+    quantity = 0
+    
+    # Act
+    try:
+        p = product.Product("Laptop", stock)
+        p.restock(quantity)
+        
+    except ValueError:
+        pass
+    
+    else:
+        raise AssertionError("Unexpected behaviour.")
+    
+    print(p.stock)
+    print("Rejected restock of zero quantity.")
+
+# test_restock_zero_quantity()
